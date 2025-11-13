@@ -10,16 +10,19 @@ public class Board {
         this.boardListener = listener;
     }
     public void move(byte row, byte col) {
-        if (player1Turn) {
-            board[row][col] = PLAYER_1_SYMBOL;
-            boardListener.playedAt(PLAYER_1_SYMBOL, row, col);
-        }else {
-            board[row][col] = PLAYER_2_SYMBOL;
-            boardListener.playedAt(PLAYER_2_SYMBOL, row, col);
+        if (board[row][col] != 0) {
+            boardListener.invalidPlay(row, col);
+            return;
         }
-        player1Turn = !player1Turn;
-    }
-
+            if (player1Turn) {
+                board[row][col] = PLAYER_1_SYMBOL;
+                boardListener.playedAt(PLAYER_1_SYMBOL, row, col);
+            } else {
+                board[row][col] = PLAYER_2_SYMBOL;
+                boardListener.playedAt(PLAYER_2_SYMBOL, row, col);
+            }
+            player1Turn = !player1Turn;
+        }
 
 
 }
